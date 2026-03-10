@@ -1,0 +1,17 @@
+name: 每日提醒
+
+on:
+  schedule:
+    - cron: '0 2 * * *'  # 北京时间每天上午10点
+  workflow_dispatch:      # 允许手动触发测试
+
+jobs:
+  send-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 发送飞书提醒
+        run: |
+          curl -X POST \
+            -H "Content-Type: application/json" \
+            -d '{"msg_type":"text","content":{"text":"💧 每日提醒\n\n记得喝水！建议每天喝 8 杯水，保持健康~"}}' \
+            ${{ secrets.FEISHU_WEBHOOK }}
